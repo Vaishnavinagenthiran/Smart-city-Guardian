@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart City Platform - Urban Infrastructure & Safety</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <meta name="description" content="Real-time Smart City Platform for reporting infrastructure issues and accessing safety features">
+    <meta name="keywords" content="smart city, infrastructure, safety, real-time, emergency, SOS">
+</head>
+<body>
+    <!-- Real-time Connection Status -->
+    <div id="connection-status" class="connection-status">
+        <div class="connection-indicator">
+            <i class="fas fa-wifi"></i>
+            <span>Connecting...</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-city"></i>
+                <span>Smart City Platform</span>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#report" class="nav-link">Report Issue</a>
+                <a href="#safety" class="nav-link">Safety Hub</a>
+                <a href="#dashboard" class="nav-link">Dashboard</a>
+            </nav>
+            <div class="header-actions">
+                <button class="emergency-btn" id="sosBtn">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    SOS
+                </button>
+                <button class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="container">
+                    <h1>Building Smarter, Safer Cities Together</h1>
+                    <p>Report infrastructure issues, access safety features, and help your city improve with AI-powered real-time insights.</p>
+                    <div class="quick-actions">
+                        <button class="btn btn-primary" onclick="showSection('report')">
+                            <i class="fas fa-exclamation-circle"></i>
+                            Report Issue
+                        </button>
+                        <button class="btn btn-secondary" onclick="showSection('safety')">
+                            <i class="fas fa-shield-alt"></i>
+                            Safety Features
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <div class="container">
+                    <h2>Real-Time Features</h2>
+                    <div class="grid">
+                        <div class="feature-card">
+                            <i class="fas fa-road"></i>
+                            <h3>Live Issue Reporting</h3>
+                            <p>Report potholes, broken streetlights, and infrastructure issues with instant AI processing and real-time updates.</p>
+                            <div class="real-time-badge">
+                                <i class="fas fa-wifi"></i>
+                                Real-time
+                            </div>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-traffic-light"></i>
+                            <h3>Traffic Optimization</h3>
+                            <p>AI analyzes traffic patterns in real-time to optimize signal timing and reduce congestion citywide.</p>
+                            <div class="real-time-badge">
+                                <i class="fas fa-brain"></i>
+                                AI-Powered
+                            </div>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-route"></i>
+                            <h3>Safe Route Navigation</h3>
+                            <p>Get instant safe route suggestions with live safety data, perfect for nighttime travel.</p>
+                            <div class="real-time-badge">
+                                <i class="fas fa-satellite"></i>
+                                Live Data
+                            </div>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-sos"></i>
+                            <h3>Emergency SOS</h3>
+                            <p>One-tap emergency alerts with instant location sharing and automatic emergency service notification.</p>
+                            <div class="real-time-badge emergency">
+                                <i class="fas fa-bolt"></i>
+                                Instant Alert
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live City Statistics -->
+            <div class="live-stats">
+                <div class="container">
+                    <h2>Live City Status</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card live-stat">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <h3>Active Issues</h3>
+                            <span class="stat-number" data-stat="active-issues">0</span>
+                            <span class="stat-label">Currently Reported</span>
+                            <div class="stat-change positive">
+                                <i class="fas fa-arrow-down"></i>
+                                -12% from yesterday
+                            </div>
+                        </div>
+                        <div class="stat-card live-stat">
+                            <i class="fas fa-check-circle"></i>
+                            <h3>Resolved Today</h3>
+                            <span class="stat-number" data-stat="resolved-today">0</span>
+                            <span class="stat-label">Issues Fixed</span>
+                            <div class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                +23% improvement
+                            </div>
+                        </div>
+                        <div class="stat-card live-stat">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <h3>Traffic Efficiency</h3>
+                            <span class="stat-number" data-stat="traffic-efficiency">0</span>
+                            <span class="stat-label">% Optimal Flow</span>
+                            <div class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                +5% since morning
+                            </div>
+                        </div>
+                        <div class="stat-card live-stat">
+                            <i class="fas fa-shield-alt"></i>
+                            <h3>Safety Index</h3>
+                            <span class="stat-number" data-stat="safety-index">0</span>
+                            <span class="stat-label">% Safety Score</span>
+                            <div class="stat-change neutral">
+                                <i class="fas fa-minus"></i>
+                                Stable
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Report Issue Section -->
+        <section id="report" class="section">
+            <div class="container">
+                <h2>
+                    <i class="fas fa-exclamation-circle"></i>
+                    Report Infrastructure Issue
+                    <span class="real-time-indicator">
+                        <i class="fas fa-wifi pulse"></i>
+                        Live Processing
+                    </span>
+                </h2>
+                <div class="report-form">
+                    <form id="issueForm">
+                        <div class="form-group">
+                            <label for="issueType">Issue Type</label>
+                            <select id="issueType" required>
+                                <option value="">Select issue type</option>
+                                <option value="road">🛣️ Road Damage (Potholes, Cracks)</option>
+                                <option value="traffic">🚦 Traffic Light Issues</option>
+                                <option value="lighting">💡 Street Lighting</option>
+                                <option value="safety">🛡️ Safety Concerns</option>
+                                <option value="utilities">🔧 Utilities (Water, Gas, Electric)</option>
+                                <option value="other">📋 Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Description</label>
+                            <textarea id="description" placeholder="Describe the issue in detail..." required></textarea>
+                            <div class="ai-assistant">
+                                <i class="fas fa-robot"></i>
+                                <small>AI will analyze your description for automatic categorization and priority assessment</small>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="priority">Priority Level</label>
+                            <select id="priority" required>
+                                <option value="">Select priority</option>
+                                <option value="low">🟢 Low - Non-urgent</option>
+                                <option value="medium">🟡 Medium - Needs attention</option>
+                                <option value="high">🟠 High - Safety concern</option>
+                                <option value="critical">🔴 Critical - Immediate danger</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Location</label>
+                            <div class="location-input">
+                                <input type="text" id="locationInput" placeholder="GPS location will appear here..." readonly>
+                                <button type="button" class="btn btn-secondary" id="getLocationBtn">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    Get Current Location
+                                </button>
+                            </div>
+                            <div id="map" class="map-container">
+                                <p style="text-align: center; color: var(--text-secondary); padding: 40px;">
+                                    <i class="fas fa-map-marker-alt" style="font-size: 2rem; margin-bottom: 10px;"></i><br>
+                                    Click "Get Current Location" to show interactive map
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="media-upload">
+                            <h3>Add Evidence</h3>
+                            <div class="upload-options">
+                                <div class="upload-option">
+                                    <input type="file" id="photoUpload" accept="image/*" multiple>
+                                    <label for="photoUpload" class="upload-btn">
+                                        <i class="fas fa-camera"></i>
+                                        Add Photos
+                                    </label>
+                                </div>
+                                <div class="upload-option">
+                                    <button type="button" class="upload-btn" id="voiceRecordBtn">
+                                        <i class="fas fa-microphone"></i>
+                                        Voice Note
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="mediaPreview" class="media-preview"></div>
+                            <div id="voiceRecorder" class="voice-recorder hidden">
+                                <div class="recorder-controls">
+                                    <button type="button" id="startRecording" class="btn btn-primary">
+                                        <i class="fas fa-play"></i> Start Recording
+                                    </button>
+                                    <button type="button" id="stopRecording" class="btn btn-danger hidden">
+                                        <i class="fas fa-stop"></i> Stop Recording
+                                    </button>
+                                    <span id="recordingTimer">00:00</span>
+                                </div>
+                                <audio id="audioPlayback" controls class="hidden"></audio>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary submit-btn">
+                            <i class="fas fa-paper-plane"></i>
+                            Submit Report
+                            <span class="real-time-badge">
+                                <i class="fas fa-bolt"></i>
+                                Instant Processing
+                            </span>
+                        </button>
+                    </form>
+
+                    <!-- Real-time Status Display -->
+                    <div id="reportStatus" class="report-status hidden">
+                        <h4>Report Status</h4>
+                        <div class="status-timeline">
+                            <div class="status-step completed">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Report Received</span>
+                            </div>
+                            <div class="status-step processing">
+                                <i class="fas fa-cog fa-spin"></i>
+                                <span>AI Analysis in Progress</span>
+                            </div>
+                            <div class="status-step pending">
+                                <i class="fas fa-clock"></i>
+                                <span>Authority Assignment</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Safety Hub Section -->
+        <section id="safety" class="section">
+            <div class="container">
+                <h2>
+                    <i class="fas fa-shield-alt"></i>
+                    Safety Hub
+                    <span class="real-time-indicator">
+                        <i class="fas fa-satellite pulse"></i>
+                        Live Monitoring
+                    </span>
+                </h2>
+                <div class="safety-features">
+                    <div class="safety-card emergency-card">
+                        <div class="emergency-actions">
+                            <h3>Emergency Response</h3>
+                            <button class="emergency-btn large" id="mainSosBtn">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                Emergency SOS
+                            </button>
+                            <p>Instantly alert emergency services and your emergency contacts</p>
+                            <div class="emergency-features">
+                                <div class="feature">
+                                    <i class="fas fa-location-arrow"></i>
+                                    <span>Auto Location Sharing</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-phone"></i>
+                                    <span>Emergency Services</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-users"></i>
+                                    <span>Contact Notifications</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="safety-card">
+                        <h3>
+                            <i class="fas fa-route"></i>
+                            Smart Route Planner
+                            <span class="live-badge">LIVE</span>
+                        </h3>
+                        <div class="route-planner">
+                            <div class="route-inputs">
+                                <input type="text" id="routeFrom" placeholder="From (current location)">
+                                <input type="text" id="routeTo" placeholder="To destination" required>
+                                <div class="route-options">
+                                    <label class="option-label">
+                                        <input type="checkbox" id="avoidUnsafeAreas" checked>
+                                        <i class="fas fa-shield-alt"></i>
+                                        Avoid unsafe areas
+                                    </label>
+                                    <label class="option-label">
+                                        <input type="checkbox" id="wellLitRoute" checked>
+                                        <i class="fas fa-lightbulb"></i>
+                                        Prefer well-lit routes
+                                    </label>
+                                    <label class="option-label">
+                                        <input type="checkbox" id="busyAreas" checked>
+                                        <i class="fas fa-users"></i>
+                                        Prefer busy areas
+                                    </label>
+                                </div>
+                                <button class="btn btn-primary" id="calculateRoute">
+                                    <i class="fas fa-route"></i>
+                                    Calculate Safe Route
+                                    <span class="processing hidden">
+                                        <i class="fas fa-spinner fa-spin"></i>
+                                    </span>
+                                </button>
+                            </div>
+                            <div id="routeMap" class="route-map">
+                                <div style="text-align: center; padding: 40px; color: var(--text-secondary);">
+                                    <i class="fas fa-map" style="font-size: 3rem; margin-bottom: 15px;"></i>
+                                    <h4>Enter destination to calculate safe route</h4>
+                                    <p>AI-powered route planning with real-time safety data</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="safety-card">
+                        <h3>
+                            <i class="fas fa-address-book"></i>
+                            Emergency Contacts
+                        </h3>
+                        <div class="emergency-contacts">
+                            <div id="contactsList" class="contacts-list">
+                                <!-- Emergency contacts will be populated here -->
+                            </div>
+                            <button class="btn btn-secondary" id="addContactBtn">
+                                <i class="fas fa-plus"></i>
+                                Add Emergency Contact
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="safety-card">
+                        <h3>
+                            <i class="fas fa-bell"></i>
+                            Live Safety Alerts
+                            <span class="notification-count">2</span>
+                        </h3>
+                        <div class="safety-alerts" id="safetyAlerts">
+                            <div class="alert-item warning">
+                                <i class="fas fa-construction text-warning"></i>
+                                <div class="alert-content">
+                                    <span class="alert-title">Road Construction</span>
+                                    <span class="alert-message">Main St & 1st Ave - Use alternate route</span>
+                                    <span class="alert-time">2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="alert-item info">
+                                <i class="fas fa-lightbulb text-success"></i>
+                                <div class="alert-content">
+                                    <span class="alert-title">Lighting Improved</span>
+                                    <span class="alert-message">New LED lighting installed on Park Avenue</span>
+                                    <span class="alert-time">1 day ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section">
+            <div class="container">
+                <h2>
+                    <i class="fas fa-tachometer-alt"></i>
+                    Live City Dashboard
+                    <span class="real-time-indicator">
+                        <i class="fas fa-chart-line pulse"></i>
+                        Real-time Data
+                    </span>
+                </h2>
+                <div class="dashboard-tabs">
+                    <button class="tab-btn active" onclick="showDashboardTab('citizen')">
+                        <i class="fas fa-user"></i>
+                        Citizen View
+                    </button>
+                    <button class="tab-btn" onclick="showDashboardTab('admin')">
+                        <i class="fas fa-user-tie"></i>
+                        Authority View
+                    </button>
+                </div>
+
+                <!-- Citizen Dashboard -->
+                <div id="citizenDashboard" class="dashboard-content active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <h3>Your Reports</h3>
+                            <span class="stat-number" id="userReportsCount">0</span>
+                            <span class="stat-label">Issues Reported</span>
+                            <div class="stat-trend">
+                                <i class="fas fa-chart-line"></i>
+                                <span>View Details</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-check-circle"></i>
+                            <h3>Resolved</h3>
+                            <span class="stat-number" id="resolvedCount">0</span>
+                            <span class="stat-label">Issues Fixed</span>
+                            <div class="stat-trend positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>+15% this week</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-clock"></i>
+                            <h3>Pending</h3>
+                            <span class="stat-number" id="pendingCount">0</span>
+                            <span class="stat-label">In Progress</span>
+                            <div class="stat-trend">
+                                <i class="fas fa-hourglass-half"></i>
+                                <span>Avg 2.5 days</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <h3>Community Impact</h3>
+                            <span class="stat-number">1,247</span>
+                            <span class="stat-label">Citizens Helped</span>
+                            <div class="stat-trend positive">
+                                <i class="fas fa-heart"></i>
+                                <span>Making a difference</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-section">
+                        <h3>
+                            <i class="fas fa-map-marker-alt"></i>
+                            Live Issues Near You
+                        </h3>
+                        <div class="issues-list" id="nearbyIssues">
+                            <!-- Issues will be populated in real-time -->
+                        </div>
+                    </div>
+
+                    <div class="dashboard-section">
+                        <h3>
+                            <i class="fas fa-history"></i>
+                            Your Recent Activity
+                        </h3>
+                        <div class="activity-feed" id="userActivity">
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <span class="activity-title">Pothole reported on Main Street</span>
+                                    <span class="activity-time">2 hours ago</span>
+                                    <span class="activity-status pending">Pending Review</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Dashboard -->
+                <div id="adminDashboard" class="dashboard-content">
+                    <div class="stats-grid">
+                        <div class="stat-card priority-critical">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <h3>Critical Issues</h3>
+                            <span class="stat-number">8</span>
+                            <span class="stat-label">Immediate Attention</span>
+                            <div class="stat-action">
+                                <button class="btn btn-small btn-danger">View All</button>
+                            </div>
+                        </div>
+                        <div class="stat-card priority-high">
+                            <i class="fas fa-tools"></i>
+                            <h3>In Progress</h3>
+                            <span class="stat-number">24</span>
+                            <span class="stat-label">Being Resolved</span>
+                            <div class="stat-action">
+                                <button class="btn btn-small btn-primary">Manage</button>
+                            </div>
+                        </div>
+                        <div class="stat-card priority-medium">
+                            <i class="fas fa-clock"></i>
+                            <h3>Queue</h3>
+                            <span class="stat-number">67</span>
+                            <span class="stat-label">Awaiting Assignment</span>
+                            <div class="stat-action">
+                                <button class="btn btn-small btn-secondary">Assign</button>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>Performance</h3>
+                            <span class="stat-number">94%</span>
+                            <span class="stat-label">Resolution Rate</span>
+                            <div class="stat-trend positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>+3% this month</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-sections">
+                        <div class="admin-section">
+                            <h3>
+                                <i class="fas fa-chart-pie"></i>
+                                Issue Categories
+                            </h3>
+                            <div class="category-stats">
+                                <div class="category-item">
+                                    <span class="category-name">Road Damage</span>
+                                    <div class="category-bar">
+                                        <div class="category-fill" style="width: 45%"></div>
+                                    </div>
+                                    <span class="category-count">45</span>
+                                </div>
+                                <div class="category-item">
+                                    <span class="category-name">Traffic Lights</span>
+                                    <div class="category-bar">
+                                        <div class="category-fill" style="width: 25%"></div>
+                                    </div>
+                                    <span class="category-count">25</span>
+                                </div>
+                                <div class="category-item">
+                                    <span class="category-name">Street Lighting</span>
+                                    <div class="category-bar">
+                                        <div class="category-fill" style="width: 20%"></div>
+                                    </div>
+                                    <span class="category-count">20</span>
+                                </div>
+                                <div class="category-item">
+                                    <span class="category-name">Safety Concerns</span>
+                                    <div class="category-bar">
+                                        <div class="category-fill" style="width: 10%"></div>
+                                    </div>
+                                    <span class="category-count">10</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="admin-section">
+                            <h3>
+                                <i class="fas fa-list"></i>
+                                Live Issue Feed
+                            </h3>
+                            <div class="reports-table">
+                                <div class="table-header">
+                                    <span>Issue</span>
+                                    <span>Location</span>
+                                    <span>Priority</span>
+                                    <span>Status</span>
+                                    <span>Action</span>
+                                </div>
+                                <div class="table-row">
+                                    <span class="issue-title">
+                                        <i class="fas fa-road"></i>
+                                        Large pothole causing damage
+                                    </span>
+                                    <span>Main St & 1st Ave</span>
+                                    <span class="priority-high">High</span>
+                                    <span class="status-pending">Pending</span>
+                                    <button class="btn btn-small btn-primary">Assign</button>
+                                </div>
+                                <div class="table-row">
+                                    <span class="issue-title">
+                                        <i class="fas fa-traffic-light"></i>
+                                        Traffic light malfunction
+                                    </span>
+                                    <span>Park Ave & 5th St</span>
+                                    <span class="priority-critical">Critical</span>
+                                    <span class="status-progress">In Progress</span>
+                                    <button class="btn btn-small btn-secondary">Update</button>
+                                </div>
+                                <div class="table-row">
+                                    <span class="issue-title">
+                                        <i class="fas fa-lightbulb"></i>
+                                        Street light not working
+                                    </span>
+                                    <span>Oak Street Park</span>
+                                    <span class="priority-medium">Medium</span>
+                                    <span class="status-pending">Pending</span>
+                                    <button class="btn btn-small btn-primary">Assign</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- SOS Modal -->
+    <div id="sosModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>🚨 Emergency SOS Activated</h2>
+            <div class="sos-status">
+                <div class="sos-animation">
+                    <div class="pulse-ring"></div>
+                    <div class="pulse-ring"></div>
+                    <div class="pulse-ring"></div>
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="sos-info">
+                    <p><strong>Emergency services have been notified</strong></p>
+                    <p>Your location is being shared with emergency contacts</p>
+                    <div class="sos-details">
+                        <div class="detail-item">
+                            <i class="fas fa-phone"></i>
+                            <span>Emergency Services: Contacted</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Location: Shared</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-clock"></i>
+                            <span>ETA: 5-8 minutes</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="sos-actions">
+                    <button class="btn btn-primary" id="callEmergency">
+                        <i class="fas fa-phone"></i>
+                        Call Emergency Services
+                    </button>
+                    <button class="btn btn-secondary" id="cancelSos">
+                        <i class="fas fa-times"></i>
+                        Cancel SOS
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>
+                    <i class="fas fa-user-plus"></i>
+                    Add Emergency Contact
+                </h3>
+                <button class="close-btn" onclick="closeModal('contactModal')">&times;</button>
+            </div>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="contactName">Full Name</label>
+                    <input type="text" id="contactName" placeholder="Enter contact name" required>
+                </div>
+                <div class="form-group">
+                    <label for="contactPhone">Phone Number</label>
+                    <input type="tel" id="contactPhone" placeholder="+1 (555) 123-4567" required>
+                </div>
+                <div class="form-group">
+                    <label for="contactRelation">Relationship</label>
+                    <select id="contactRelation" required>
+                        <option value="">Select relationship</option>
+                        <option value="family">👨‍👩‍👧‍👦 Family Member</option>
+                        <option value="friend">👫 Friend</option>
+                        <option value="colleague">💼 Colleague</option>
+                        <option value="neighbor">🏠 Neighbor</option>
+                        <option value="other">👤 Other</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-plus"></i>
+                    Add Contact
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Real-time Notification Container -->
+    <div id="notificationContainer" class="notification-container"></div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script src="realtime-script.js"></script>
+
+    <!-- PWA Support (Optional) -->
+    <script>
+        // Service Worker Registration for offline capability
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/sw.js').then(function(registration) {
+                    console.log('ServiceWorker registration successful');
+                }, function(err) {
+                    console.log('ServiceWorker registration failed: ', err);
+                });
+            });
+        }
+    </script>
+</body>
+</html>

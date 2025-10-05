@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Smart City — Full Map</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-sA+e2Y5g4A0v8Gk6kM2b7w4g3qkz3K4mZQ5xkX+Y3r0=" crossorigin="" />
+    <style>
+        body, html { height: 100%; margin: 0; font-family: Arial, sans-serif; }
+        .map-full { height: 100vh; width: 100%; }
+        .map-header { padding: 12px 18px; background:#fff; box-shadow: 0 1px 4px rgba(0,0,0,0.08); display:flex; align-items:center; justify-content:space-between; }
+        .map-title { font-size:18px; font-weight:600; }
+        .map-actions a { margin-left:10px; }
+    </style>
+</head>
+<body>
+    <div class="map-header">
+        <div class="map-title">City Map — Full Screen</div>
+        <div class="map-actions">
+            <a class="btn btn-secondary" href="smart-city-platform.html">Back to Dashboard</a>
+        </div>
+    </div>
+
+    <div id="googleMapFull" class="map-full"></div>
+
+    <script>
+        function showMapError(el, message) {
+            if (!el) return;
+            el.innerHTML = '<div style="padding:20px;text-align:center;color:#333;">' +
+                '<strong>Map unavailable:</strong><div>' + message + '</div></div>';
+        }
+
+        window.gm_authFailure = function() {
+            showMapError(document.getElementById('googleMapFull'), 'Google Maps authentication failed. Check your API key and billing status.');
+        };
+
+        function initMap() {
+            var el = document.getElementById('googleMapFull');
+            if (!el) return;
+            var cityCenter = { lat: 40.7128, lng: -74.0060 };
+            try {
+                var map = new google.maps.Map(el, {
+                    center: cityCenter,
+                    zoom: 12
+                });
+                new google.maps.Marker({ position: cityCenter, map: map });
+            } catch (err) {
+                console.error(err);
+                showMapError(el, 'Failed to initialize the map. See console for details.');
+            }
+        }
+
+        setTimeout(function() {
+            if (!window.google || !google.maps) {
+                showMapError(document.getElementById('googleMapFull'), 'Google Maps failed to load. Check your API key or network.');
+            }
+        }, 6000);
+    </script>
+
+    <!-- Replace YOUR_API_KEY with your real Google Maps JavaScript API key -->
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap"></script>
+    <!-- Leaflet fallback -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-o9N1j8gB+6VdYlC6lJr8gqz3k3y2b5L4v9m0e5x3Z6M=" crossorigin=""></script>
+    <script>
+        // If Google Maps fails to load, initialize Leaflet full map
+        setTimeout(function() {
+            if (!window.google || !google.maps) {
+                var el = document.getElementById('googleMapFull');
+                if (!el) return;
+                try {
+                    var center = [40.7128, -74.0060];
+                    var map = L.map('googleMapFull').setView(center, 12);
+                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        maxZoom: 19,
+                        attribution: '&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors'
+                    }).addTo(map);
+                    L.marker(center).addTo(map);
+                } catch (err) {
+                    console.error('Leaflet fallback error', err);
+                }
+            }
+        }, 4000);
+    </script>
+</body>
+</html>

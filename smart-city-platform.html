@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart City Platform - Urban Infrastructure & Safety</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Leaflet (OpenStreetMap) CSS for fallback map when Google Maps isn't available -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-sA+e2Y5g4A0v8Gk6kM2b7w4g3qkz3K4mZQ5xkX+Y3r0=" crossorigin="" />
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-city"></i>
+                <span>Smart City Platform</span>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#report" class="nav-link">Report Issue</a>
+                <a href="#safety" class="nav-link">Safety Hub</a>
+                <a href="#dashboard" class="nav-link">Dashboard</a>
+            </nav>
+            <div class="header-actions">
+                <button class="emergency-btn" id="sosBtn">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    SOS
+                </button>
+                <button class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="container">
+                    <h1>Building Smarter, Safer Cities Together</h1>
+                    <p>Report infrastructure issues, access safety features, and help your city improve with AI-powered insights.</p>
+                    <div class="quick-actions">
+                        <button class="btn btn-primary" onclick="showSection('report')">
+                            <i class="fas fa-exclamation-circle"></i>
+                            Report Issue
+                        </button>
+                        <button class="btn btn-secondary" onclick="showSection('safety')">
+                            <i class="fas fa-shield-alt"></i>
+                            Safety Features
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <div class="container">
+                    <h2>Key Features</h2>
+                    <div class="grid">
+                        <div class="feature-card">
+                            <i class="fas fa-road"></i>
+                            <h3>Infrastructure Reporting</h3>
+                            <p>Report potholes, broken streetlights, and other infrastructure issues with photos and location data.</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-traffic-light"></i>
+                            <h3>Traffic Optimization</h3>
+                            <p>AI analyzes traffic patterns to optimize signal timing and reduce congestion.</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-route"></i>
+                            <h3>Safe Routes</h3>
+                            <p>Get real-time safe route suggestions, especially for nighttime travel.</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-sos"></i>
+                            <h3>Emergency SOS</h3>
+                            <p>One-tap emergency alerts with location sharing and automatic notifications.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Report Issue Section -->
+        <section id="report" class="section">
+            <div class="container">
+                <h2>Report Infrastructure Issue</h2>
+                <div class="report-form">
+                    <form id="issueForm">
+                        <div class="form-group">
+                            <label for="issueType">Issue Type</label>
+                            <select id="issueType" required>
+                                <option value="">Select issue type</option>
+                                <option value="road">Road Damage (Potholes, Cracks)</option>
+                                <option value="traffic">Traffic Light Issues</option>
+                                <option value="lighting">Street Lighting</option>
+                                <option value="safety">Safety Concerns</option>
+                                <option value="utilities">Utilities (Water, Gas, Electric)</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Description</label>
+                            <textarea id="description" placeholder="Describe the issue in detail..." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="priority">Priority Level</label>
+                            <select id="priority" required>
+                                <option value="">Select priority</option>
+                                <option value="low">Low - Non-urgent</option>
+                                <option value="medium">Medium - Needs attention</option>
+                                <option value="high">High - Safety concern</option>
+                                <option value="critical">Critical - Immediate danger</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Location</label>
+                            <div class="location-input">
+                                <input type="text" id="locationInput" placeholder="Enter address or landmark" readonly>
+                                <button type="button" class="btn btn-secondary" id="getLocationBtn">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    Get Current Location
+                                </button>
+                            </div>
+                            <div id="map" class="map-container"></div>
+                        </div>
+
+                        <div class="media-upload">
+                            <h3>Add Media</h3>
+                            <div class="upload-options">
+                                <div class="upload-option">
+                                    <input type="file" id="photoUpload" accept="image/*" multiple>
+                                    <label for="photoUpload" class="upload-btn">
+                                        <i class="fas fa-camera"></i>
+                                        Add Photos
+                                    </label>
+                                </div>
+                                <div class="upload-option">
+                                    <button type="button" class="upload-btn" id="voiceRecordBtn">
+                                        <i class="fas fa-microphone"></i>
+                                        Voice Note
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="mediaPreview" class="media-preview"></div>
+                            <div id="voiceRecorder" class="voice-recorder hidden">
+                                <div class="recorder-controls">
+                                    <button type="button" id="startRecording" class="btn btn-primary">
+                                        <i class="fas fa-play"></i> Start Recording
+                                    </button>
+                                    <button type="button" id="stopRecording" class="btn btn-danger hidden">
+                                        <i class="fas fa-stop"></i> Stop Recording
+                                    </button>
+                                    <span id="recordingTimer">00:00</span>
+                                </div>
+                                <audio id="audioPlayback" controls class="hidden"></audio>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary submit-btn">
+                            <i class="fas fa-paper-plane"></i>
+                            Submit Report
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Safety Hub Section -->
+        <section id="safety" class="section">
+            <div class="container">
+                <h2>Safety Hub</h2>
+                <div class="safety-features">
+                    <div class="safety-card emergency-card">
+                        <div class="emergency-actions">
+                            <h3>Emergency Actions</h3>
+                            <button class="emergency-btn large" id="mainSosBtn">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                Emergency SOS
+                            </button>
+                            <p>Instantly alert emergency services and your emergency contacts</p>
+                        </div>
+                    </div>
+
+                    <div class="safety-card">
+                        <h3>Safe Route Planner</h3>
+                        <div class="route-planner">
+                            <div class="route-inputs">
+                                <input type="text" id="routeFrom" placeholder="From (current location)">
+                                <input type="text" id="routeTo" placeholder="To destination">
+                                <div class="route-options">
+                                    <label>
+                                        <input type="checkbox" id="avoidUnsafeAreas" checked>
+                                        Avoid unsafe areas
+                                    </label>
+                                    <label>
+                                        <input type="checkbox" id="wellLitRoute" checked>
+                                        Prefer well-lit routes
+                                    </label>
+                                    <label>
+                                        <input type="checkbox" id="busyAreas" checked>
+                                        Prefer busy areas
+                                    </label>
+                                </div>
+                                <button class="btn btn-primary" id="calculateRoute">
+                                    <i class="fas fa-route"></i>
+                                    Calculate Safe Route
+                                </button>
+                            </div>
+                            <div id="routeMap" class="route-map"></div>
+                        </div>
+                    </div>
+
+                    <div class="safety-card">
+                        <h3>Emergency Contacts</h3>
+                        <div class="emergency-contacts">
+                            <div id="contactsList" class="contacts-list">
+                                <!-- Emergency contacts will be populated here -->
+                            </div>
+                            <button class="btn btn-secondary" id="addContactBtn">
+                                <i class="fas fa-plus"></i>
+                                Add Emergency Contact
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="safety-card">
+                        <h3>Safety Alerts</h3>
+                        <div class="safety-alerts">
+                            <div class="alert-item">
+                                <i class="fas fa-exclamation-triangle text-warning"></i>
+                                <span>Road construction on Main St - Use alternate route</span>
+                            </div>
+                            <div class="alert-item">
+                                <i class="fas fa-info-circle text-info"></i>
+                                <span>Well-lit pathway installed on Park Avenue</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section">
+            <div class="container">
+                <h2>City Dashboard</h2>
+                <div class="map-link" style="margin-top:8px;">
+                    <a class="btn btn-primary" href="#" onclick="showSection('fullmap');return false;">Open Full Map</a>
+                </div>
+                <div class="dashboard-tabs">
+                    <button class="tab-btn active" onclick="showDashboardTab('citizen')">Citizen View</button>
+                    <button class="tab-btn" onclick="showDashboardTab('admin')">Authority View</button>
+                </div>
+
+                <!-- Citizen Dashboard -->
+                <div id="citizenDashboard" class="dashboard-content active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <h3>Your Reports</h3>
+                            <span class="stat-number" id="userReportsCount">0</span>
+                            <span class="stat-label">Issues Reported</span>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-check-circle"></i>
+                            <h3>Resolved</h3>
+                            <span class="stat-number" id="resolvedCount">0</span>
+                            <span class="stat-label">Issues Fixed</span>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-clock"></i>
+                            <h3>Pending</h3>
+                            <span class="stat-number" id="pendingCount">0</span>
+                            <span class="stat-label">In Progress</span>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <h3>Community</h3>
+                            <span class="stat-number">1,247</span>
+                            <span class="stat-label">Active Users</span>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-section">
+                        <h3>Recent Issues in Your Area</h3>
+                        <div class="issues-list" id="nearbyIssues">
+                            <!-- Issues will be populated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Dashboard -->
+                <div id="adminDashboard" class="dashboard-content">
+                    <div class="stats-grid">
+                        <div class="stat-card priority-high">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <h3>Critical Issues</h3>
+                            <span class="stat-number">8</span>
+                            <span class="stat-label">Immediate Attention</span>
+                        </div>
+                        <div class="stat-card priority-medium">
+                            <i class="fas fa-tools"></i>
+                            <h3>In Progress</h3>
+                            <span class="stat-number">24</span>
+                            <span class="stat-label">Being Resolved</span>
+                        </div>
+                        <div class="stat-card priority-low">
+                            <i class="fas fa-clock"></i>
+                            <h3>Pending</h3>
+                            <span class="stat-number">67</span>
+                            <span class="stat-label">Awaiting Action</span>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>Efficiency</h3>
+                            <span class="stat-number">94%</span>
+                            <span class="stat-label">Resolution Rate</span>
+                        </div>
+                    </div>
+
+                    <div class="admin-sections">
+                        <div class="admin-section">
+                            <h3>Issue Categories</h3>
+                            <div class="category-stats">
+                                <div class="category-item">
+                                    <span class="category-name">Road Damage</span>
+                                    <div class="category-bar">
+                                        <div class="category-fill" style="width: 45%"></div>
+                                    </div>
+                                    <span class="category-count">45</span>
+                                </div>
+                                <div class="category-item">
+                                    <span class="category-name">Traffic Lights</span>
+                                    <div class="category-bar">
+                                        <div class="category-fill" style="width: 25%"></div>
+                                    </div>
+                                    <span class="category-count">25</span>
+                                </div>
+                                <div class="category-item">
+                                    <span class="category-name">Street Lighting</span>
+                                    <div class="category-bar">
+                                        <div class="category-fill" style="width: 20%"></div>
+                                    </div>
+                                    <span class="category-count">20</span>
+                                </div>
+                                <div class="category-item">
+                                    <span class="category-name">Safety</span>
+                                    <div class="category-bar">
+                                        <div class="category-fill" style="width: 10%"></div>
+                                    </div>
+                                    <span class="category-count">10</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="admin-section">
+                            <h3>Recent Reports</h3>
+                            <div class="reports-table">
+                                <div class="table-header">
+                                    <span>Issue</span>
+                                    <span>Location</span>
+                                    <span>Priority</span>
+                                    <span>Status</span>
+                                    <span>Action</span>
+                                </div>
+                                <div class="table-row">
+                                    <span>Pothole on Main St</span>
+                                    <span>Main St & 1st Ave</span>
+                                    <span class="priority-high">High</span>
+                                    <span class="status-pending">Pending</span>
+                                    <button class="btn btn-small">Assign</button>
+                                </div>
+                                <div class="table-row">
+                                    <span>Traffic light malfunction</span>
+                                    <span>Park Ave & 5th St</span>
+                                    <span class="priority-critical">Critical</span>
+                                    <span class="status-progress">In Progress</span>
+                                    <button class="btn btn-small">Update</button>
+                                </div>
+                                <div class="table-row">
+                                    <span>Broken streetlight</span>
+                                    <span>Oak Street</span>
+                                    <span class="priority-medium">Medium</span>
+                                    <span class="status-pending">Pending</span>
+                                    <button class="btn btn-small">Assign</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Google Map Section -->
+        <section id="map-section" class="section">
+            <div class="container">
+                <h2>City Map</h2>
+                <div id="googleMap" style="width:100%;height:400px;"></div>
+            </div>
+        </section>
+        
+        <!-- Full Map Section (embedded into same file) -->
+        <section id="fullmap" class="section hidden">
+            <div class="map-header">
+                <div class="map-title">City Map — Full Screen</div>
+                <div class="map-actions">
+                    <button class="btn btn-secondary" onclick="showSection('dashboard')">Back to Dashboard</button>
+                </div>
+            </div>
+            <div id="googleMapFull" style="width:100%;height:80vh;margin-top:12px;"></div>
+        </section>
+    </main>
+
+    <!-- SOS Modal -->
+    <div id="sosModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Emergency SOS Activated</h2>
+            <div class="sos-status">
+                <div class="sos-animation">
+                    <div class="pulse-ring"></div>
+                    <div class="pulse-ring"></div>
+                    <div class="pulse-ring"></div>
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <p>Emergency services have been notified</p>
+                <p>Your location is being shared with emergency contacts</p>
+                <div class="sos-actions">
+                    <button class="btn btn-primary" id="callEmergency">
+                        <i class="fas fa-phone"></i>
+                        Call Emergency Services
+                    </button>
+                    <button class="btn btn-secondary" id="cancelSos">
+                        Cancel SOS
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Emergency Contact</h3>
+                <button class="close-btn" onclick="closeModal('contactModal')">&times;</button>
+            </div>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="contactName">Name</label>
+                    <input type="text" id="contactName" required>
+                </div>
+                <div class="form-group">
+                    <label for="contactPhone">Phone Number</label>
+                    <input type="tel" id="contactPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="contactRelation">Relationship</label>
+                    <select id="contactRelation" required>
+                        <option value="">Select relationship</option>
+                        <option value="family">Family Member</option>
+                        <option value="friend">Friend</option>
+                        <option value="colleague">Colleague</option>
+                        <option value="neighbor">Neighbor</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Contact</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+    <!-- Map initialization: Google Maps + Leaflet fallback, per-container -->
+    <script>
+        function showMapError(containerId, message) {
+            var id = containerId || 'googleMap';
+            var el = document.getElementById(id);
+            if (!el) return;
+            el.innerHTML = '<div style="padding:20px;text-align:center;color:#333;">' +
+                '<strong>Map unavailable:</strong><div>' + message + '</div></div>';
+            el.style.display = 'flex';
+            el.style.alignItems = 'center';
+            el.style.justifyContent = 'center';
+        }
+
+        window.gm_authFailure = function() {
+            ['googleMap','googleMapFull'].forEach(function(id){ showMapError(id, 'Google Maps authentication failed. Check your API key and billing status.'); });
+        };
+
+        function createGoogleMap(containerId) {
+            if (!window.google || !google.maps) return false;
+            window._googleMapsInitialized = window._googleMapsInitialized || {};
+            if (window._googleMapsInitialized[containerId]) return true;
+            var el = document.getElementById(containerId);
+            if (!el) return false;
+            var cityCenter = { lat: 40.7128, lng: -74.0060 };
+            try {
+                var map = new google.maps.Map(el, { zoom: 12, center: cityCenter });
+                new google.maps.Marker({ position: cityCenter, map: map });
+                window._googleMapsInitialized[containerId] = true;
+                return true;
+            } catch (err) {
+                console.error('createGoogleMap error', err);
+                showMapError(containerId, 'Failed to initialize Google Map. See console for details.');
+                return false;
+            }
+        }
+
+        // Called by the Google Maps API when ready
+        function initMap() {
+            ['googleMap','googleMapFull'].forEach(function(id){
+                var el = document.getElementById(id);
+                if (!el) return;
+                var isVisible = el.offsetWidth > 0 && el.offsetHeight > 0 && window.getComputedStyle(el).display !== 'none';
+                if (isVisible) {
+                    createGoogleMap(id);
+                    return;
+                }
+                if ('IntersectionObserver' in window) {
+                    var io = new IntersectionObserver(function(entries) {
+                        entries.forEach(function(entry) {
+                            if (entry.isIntersecting) {
+                                createGoogleMap(id);
+                                io.disconnect();
+                            }
+                        });
+                    }, { root: null, threshold: 0.01 });
+                    io.observe(el);
+                } else {
+                    var poll = setInterval(function() {
+                        var nowVisible = el.offsetWidth > 0 && el.offsetHeight > 0 && window.getComputedStyle(el).display !== 'none';
+                        if (nowVisible) { clearInterval(poll); createGoogleMap(id); }
+                    }, 300);
+                }
+            });
+        }
+
+        // Leaflet fallback initializer (per container)
+        function initializeLeafletMap(containerId) {
+            var el = document.getElementById(containerId);
+            if (!el) return;
+            if (el._leafletInitialized) return;
+            try {
+                var cityCenter = [40.7128, -74.0060];
+                var map = L.map(containerId).setView(cityCenter, 12);
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
+                L.marker(cityCenter).addTo(map);
+                el._leafletInitialized = true;
+            } catch (err) {
+                console.error('initializeLeafletMap error', err);
+                showMapError(containerId, 'Fallback map failed to initialize. See console for details.');
+            }
+        }
+
+        // Boot a single container: try Google, then Leaflet (load Leaflet if needed)
+        function bootMapForContainer(containerId) {
+            if (window.google && window.google.maps) {
+                if (createGoogleMap(containerId)) return;
+            }
+            if (window.L) { initializeLeafletMap(containerId); return; }
+            // dynamically load Leaflet then init
+            var link = document.createElement('link'); link.rel = 'stylesheet'; link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(link);
+            var s = document.createElement('script'); s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+            s.onload = function() { initializeLeafletMap(containerId); };
+            s.onerror = function() { showMapError(containerId, 'Failed to load fallback map'); };
+            document.body.appendChild(s);
+        }
+
+        function bootMapsForActiveSection() {
+            var activeSection = document.querySelector('section.section.active');
+            if (!activeSection) return;
+            var maps = activeSection.querySelectorAll('#googleMap, #googleMapFull');
+            if (maps.length === 0) {
+                // If dashboard active, try embedded map
+                var embedded = document.getElementById('googleMap');
+                if (embedded && activeSection.id === 'dashboard') bootMapForContainer('googleMap');
+                return;
+            }
+            maps.forEach(function(m){ bootMapForContainer(m.id); });
+        }
+
+        // Simple section switcher used by nav and the Open Full Map button
+        function showSection(id) {
+            document.querySelectorAll('section.section').forEach(function(s){ s.classList.remove('active'); });
+            var target = document.getElementById(id);
+            if (target) target.classList.add('active');
+            // update nav active state
+            document.querySelectorAll('nav.nav a.nav-link').forEach(function(a){ a.classList.remove('active'); });
+            var link = document.querySelector('nav.nav a.nav-link[href="#'+id+'"]');
+            if (link) link.classList.add('active');
+            // attempt to boot maps for the now-active section
+            setTimeout(bootMapsForActiveSection, 80);
+        }
+
+        // Intercept nav clicks to use showSection
+        document.addEventListener('click', function(e) {
+            var a = e.target.closest('a.nav-link');
+            if (!a) return;
+            var href = a.getAttribute('href');
+            if (href && href.startsWith('#')) {
+                e.preventDefault();
+                showSection(href.substring(1));
+            }
+        }, true);
+
+        // On load, boot maps for the current active section
+        document.addEventListener('DOMContentLoaded', function() { bootMapsForActiveSection(); });
+    </script>
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap"></script>
+    <!-- Leaflet JS for OpenStreetMap fallback (no API key required) -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-o9N1j8gB+6VdYlC6lJr8gqz3k3y2b5L4v9m0e5x3Z6M=" crossorigin=""></script>
+</body>
+</html>
